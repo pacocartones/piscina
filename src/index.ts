@@ -996,7 +996,7 @@ export default class Piscina<Exports extends Record<string, (payload: any) => an
         typeof opts.trackUnmanagedFds !== 'boolean') {
       throw Errors.ValidationError('options.trackUnmanagedFds must be a boolean value');
     }
-    if (opts.closeTimeout != null && (typeof opts.closeTimeout !== 'number' || Number.isNaN(opts.closeTimeout) || opts.closeTimeout < 0)) {
+    if (opts.closeTimeout != null && (typeof opts.closeTimeout !== 'number' || opts.closeTimeout < 0)) {
       throw Errors.ValidationError('options.closeTimeout must be a non-negative integer');
     }
     if (opts.loadBalancer != null && (typeof opts.loadBalancer !== 'function' || opts.loadBalancer.length < 1)) {
