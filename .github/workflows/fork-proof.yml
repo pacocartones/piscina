@@ -1,0 +1,25 @@
+name: fork-proof
+on:
+  push:
+    branches: ["pc/piscina-UD1-proof"]
+permissions:
+  contents: read
+jobs:
+  legs:
+    name: test ${{ matrix.leg }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { leg: red, sha: 88391a2d9ce0e6f54bcd9eac2ea7a2178f9101e9 }
+          - { leg: revert, sha: 446c536351a785e65fe9b4ad59cb0408e8dbcdac }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ matrix.sha }}", persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: echo "tested $(git rev-parse HEAD)"
+      - run: npm install
+      - run: npm run build
+      - run: npm run test:coverage
