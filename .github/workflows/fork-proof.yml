@@ -23,3 +23,26 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm run test:coverage
+  repeat:
+    name: new file 10 times ${{ matrix.leg }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { leg: green-v2, sha: 538974a086a8564909136b99aff040f72cc15d92 }
+          - { leg: green-v1, sha: 4dbb46ef0b13172272b4386e6cadf9c5856da3d1 }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: "${{ matrix.sha }}", persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 24 }
+      - run: echo "tested $(git rev-parse HEAD)"
+      - run: npm install
+      - run: npm run build
+      - name: run the new test file 10 times
+        run: |
+          set -o pipefail
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            node --import=tsx --test --test-reporter=tap test/undefined-options.test.ts | grep -E "^# (pass|fail|duration_ms)"
+          done
