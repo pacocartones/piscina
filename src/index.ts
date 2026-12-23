@@ -209,18 +209,13 @@ class ThreadPool {
       filename,
       maxQueue: 0,
     });
-    // The spread above also copies options set to undefined or null, which
-    // would hide their defaults.
-    for (const [key, value] of Object.entries(kDefaultOptions)) {
-      (this.options as any)[key] ??= value;
-    }
 
     // The >= and <= could be > and < but this way we get 100 % coverage 🙃
-    if (options.maxThreads != null &&
+    if (options.maxThreads !== undefined &&
         this.options.minThreads >= options.maxThreads) {
       this.options.minThreads = options.maxThreads;
     }
-    if (options.minThreads != null &&
+    if (options.minThreads !== undefined &&
         this.options.maxThreads <= options.minThreads) {
       this.options.maxThreads = options.minThreads;
     }
