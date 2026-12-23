@@ -1,7 +1,7 @@
 name: fork-proof
 on:
   push:
-    branches: ["pc/piscina-UD1-proof"]
+    branches: ["pc/piscina-UD1-v2-proof"]
 permissions:
   contents: read
 jobs:
@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { leg: red, sha: 88391a2d9ce0e6f54bcd9eac2ea7a2178f9101e9 }
-          - { leg: revert, sha: 446c536351a785e65fe9b4ad59cb0408e8dbcdac }
+          - { leg: red, sha: 6bc698bcd4f184d818460e26ab660223d08ca190 }
+          - { leg: revert, sha: 7613726dc0ec081c5e83b31465857af40562367b }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: "${{ matrix.sha }}", persist-credentials: false }
